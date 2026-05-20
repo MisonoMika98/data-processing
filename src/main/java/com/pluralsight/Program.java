@@ -2,7 +2,6 @@ package com.pluralsight;
 
 import com.pluralsight.loops.Person;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
@@ -27,9 +26,9 @@ public class Program
         System.out.println();
         System.out.println("Program");
         System.out.println("----------------------------------------------------------------");
-        System.out.println("Search a person by either first or last name");
         System.out.println("Enter (F) for first name search");
         System.out.println("Enter (L) for last name search");
+        System.out.println("Enter (A) to calculate the average age of the listed people");
         System.out.print("Enter selection here: ");
         String selection = userInput.nextLine().toUpperCase().strip();
 
@@ -49,12 +48,17 @@ public class Program
                 System.out.println();
             break;
 
+            case "A":
+                System.out.println();
+                calculateAverageAge();
+                System.out.println();
+            break;
+
             default:
                 System.out.println();
                 System.out.println("Error, please try again");
                 main();
         }
-
 
     }
 
@@ -66,7 +70,7 @@ public class Program
         {
             if(person.getFirstName().toLowerCase().contains(firstName.toLowerCase()))
             {
-                System.out.println(person.getFirstName());
+                System.out.println(person.getFirstName() + " " + person.getLastName());
             }
         }
 
@@ -79,8 +83,20 @@ public class Program
         {
             if(person.getLastName().toLowerCase().contains(lastName.toLowerCase()))
             {
-                System.out.println(person.getLastName());
+                System.out.println(person.getLastName() + ", " + person.getFirstName());
             }
         }
+    }
+
+    public static void calculateAverageAge()
+    {
+        double total = 0;
+        for (Person person : people)
+        {
+            total += person.getAge();
+        }
+        // finds the average
+        double average =  total / people.size();
+        System.out.println("Average age of people: " + average + " years old");
     }
 }
