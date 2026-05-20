@@ -112,7 +112,7 @@ public class Program
         }
         // finds the average
         double average =  total / people.size();
-        System.out.println("Average age of people: " + average + " years old");
+        System.out.printf("Average age of people: %.1f years old\n", average);
     }
 
     public static void findPersonWithOldestAge()
