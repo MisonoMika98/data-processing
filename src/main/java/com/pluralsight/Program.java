@@ -18,7 +18,7 @@ public class Program
             new Person("Yuuka", "Hayase", 16),
             new Person("Noa", "Ushio", 16),
             new Person("Mika", "Misono", 17),
-            new Person("Asuma", "Toki", 16),
+            new Person("Toki", "Asuma", 16),
             new Person("Kisaki", "Ryuuge", 17),
             new Person("Hina", "Sorasaki", 17));
 
@@ -27,11 +27,60 @@ public class Program
         System.out.println();
         System.out.println("Program");
         System.out.println("----------------------------------------------------------------");
-        System.out.println("Please enter a first or last name");
-        System.out.print("Enter here: ");
-        String selection = userInput.nextLine().toLowerCase().trim();
+        System.out.println("Search a person by either first or last name");
+        System.out.println("Enter (F) for first name search");
+        System.out.println("Enter (L) for last name search");
+        System.out.print("Enter selection here: ");
+        String selection = userInput.nextLine().toUpperCase().strip();
+
+        switch (selection)
+        {
+            case "F":
+                System.out.println();
+                System.out.print("Enter first name you want to search: ");
+                findPersonByFirstName(userInput.nextLine());
+                System.out.println();
+            break;
+
+            case "L":
+                System.out.println();
+                System.out.print("Enter last name you want to search: ");
+                findPersonByLastName(userInput.nextLine());
+                System.out.println();
+            break;
+
+            default:
+                System.out.println();
+                System.out.println("Error, please try again");
+                main();
+        }
+
+
+    }
 
 
 
+    public static void findPersonByFirstName(String firstName)
+    {
+        for  (Person person : people)
+        {
+            if(person.getFirstName().toLowerCase().contains(firstName.toLowerCase()))
+            {
+                System.out.println(person.getFirstName());
+            }
+        }
+
+    }
+
+
+    public static void findPersonByLastName(String lastName)
+    {
+        for  (Person person : people)
+        {
+            if(person.getLastName().toLowerCase().contains(lastName.toLowerCase()))
+            {
+                System.out.println(person.getLastName());
+            }
+        }
     }
 }
