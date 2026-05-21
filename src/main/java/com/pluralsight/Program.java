@@ -81,26 +81,32 @@ public class Program
 
     public static void findPersonByFirstName(String firstName)
     {
-        for  (Person person : people)
-        {
-            if(person.getFirstName().toLowerCase().contains(firstName.toLowerCase()))
-            {
-                System.out.println(person.getFirstName() + " " + person.getLastName());
-            }
-        }
+//        for  (Person person : people)
+//        {
+//            if(person.getFirstName().toLowerCase().contains(firstName.toLowerCase()))
+//            {
+//                System.out.println(person.getFirstName() + " " + person.getLastName());
+//            }
+//        }
+        people.stream()
+            .filter(fn -> fn.getFirstName().toLowerCase().contains(firstName.toLowerCase()))
+            .forEach(System.out::println);
 
     }
 
 
     public static void findPersonByLastName(String lastName)
     {
-        for  (Person person : people)
-        {
-            if(person.getLastName().toLowerCase().contains(lastName.toLowerCase()))
-            {
-                System.out.println(person.getLastName() + ", " + person.getFirstName());
-            }
-        }
+//        for  (Person person : people)
+//        {
+//            if(person.getLastName().toLowerCase().contains(lastName.toLowerCase()))
+//            {
+//                System.out.println(person.getLastName() + ", " + person.getFirstName());
+//            }
+//        }
+        people.stream()
+                .filter(ln -> ln.getLastName().toLowerCase().contains(lastName.toLowerCase()))
+                .forEach(System.out::println);
     }
 
     public static void calculateAverageAge()
@@ -117,27 +123,30 @@ public class Program
 
     public static void findPersonWithOldestAge()
     {
-        Person highestAge = people.get(0);
-        for  (Person person : people)
-        {
-            if (person.getAge() > highestAge.getAge())
-            {
-                highestAge = person;
-            }
-        }
-        System.out.println("Oldest: " + highestAge.getFirstName() + " " + highestAge.getLastName() + ", Age: " + highestAge.getAge());
+//        Person highestAge = people.get(0);
+//        for  (Person person : people)
+//        {
+//            if (person.getAge() > highestAge.getAge())
+//            {
+//                highestAge = person;
+//            }
+//        }
+//        System.out.println("Oldest: " + highestAge.getFirstName() + " " + highestAge.getLastName() + ", Age: " + highestAge.getAge());
+//        people.stream()
+//                .filter(a -> a.getAge())
     }
 
     public static void findPersonWithYoungestAge()
     {
-        Person lowestAge = people.get(0);
-        for  (Person person : people)
-        {
-            if (person.getAge() < lowestAge.getAge())
-            {
-                lowestAge = person;
-            }
-        }
-        System.out.println("Youngest: " + lowestAge.getFirstName() + " " + lowestAge.getLastName() + ", Age: " + lowestAge.getAge());
+//        Person lowestAge = people.get(0);
+//        for  (Person person : people)
+//        {
+//            if (person.getAge() < lowestAge.getAge())
+//            {
+//                lowestAge = person;
+//            }
+//        }
+//        System.out.println("Youngest: " + lowestAge.getFirstName() + " " + lowestAge.getLastName() + ", Age: " + lowestAge.getAge());
+
     }
 }
